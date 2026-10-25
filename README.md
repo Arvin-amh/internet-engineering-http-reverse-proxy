@@ -67,6 +67,42 @@
 
 <p><strong>منابع:</strong> <a href="https://html.spec.whatwg.org/multipage/server-sent-events.html">استاندارد SSE</a>، <a href="https://www.rfc-editor.org/rfc/rfc6455.html">WebSocket، RFC 6455</a>، <a href="https://docs.github.com/en/webhooks/about-webhooks">مستندات webhook گیت‌هاب</a>، <a href="https://w3c.github.io/push-api/">استاندارد Push API</a>.</p>
 
+<h2>سؤال چهارم: اجزای نشانی داده‌شده</h2>
+
+</div>
+
+<div dir="ltr" align="left">
+
+```text
+ss://asghar:1234!!@ss.myproxy.com:1234#shadowSocks1
+```
+
+</div>
+
+<div dir="rtl" align="right" lang="fa">
+
+<h3>الف) تجزیهٔ نحوی اجزا</h3>
+
+<table>
+<thead><tr><th>جزء</th><th>مقدار و توضیح</th></tr></thead>
+<tbody>
+<tr><td>طرح یا <span dir="ltr"><code>scheme</code></span></td><td><span dir="ltr"><code>ss</code></span>؛ نوع نشانی مرتبط با Shadowsocks.</td></tr>
+<tr><td><span dir="ltr"><code>authority</code></span></td><td><span dir="ltr"><code>asghar:1234!!@ss.myproxy.com:1234</code></span>؛ بخش پس از <span dir="ltr"><code>//</code></span> تا پیش از fragment.</td></tr>
+<tr><td>اطلاعات کاربر یا <span dir="ltr"><code>userinfo</code></span></td><td><span dir="ltr"><code>asghar:1234!!</code></span>؛ بخش قبل از <span dir="ltr"><code>@</code></span>.</td></tr>
+<tr><td>نام کاربر در تجزیهٔ عمومی <span dir="ltr"><code>user:password</code></span></td><td><span dir="ltr"><code>asghar</code></span></td></tr>
+<tr><td>گذرواژه در همین تجزیهٔ عمومی</td><td><span dir="ltr"><code>1234!!</code></span></td></tr>
+<tr><td>میزبان یا <span dir="ltr"><code>host</code></span></td><td><span dir="ltr"><code>ss.myproxy.com</code></span></td></tr>
+<tr><td>درگاه یا <span dir="ltr"><code>port</code></span></td><td><span dir="ltr"><code>1234</code></span>؛ عدد بعد از نام میزبان.</td></tr>
+<tr><td>مسیر یا <span dir="ltr"><code>path</code></span></td><td>خالی؛ بعد از درگاه، مسیر نوشته نشده است.</td></tr>
+<tr><td>پرس‌وجو یا <span dir="ltr"><code>query</code></span></td><td>وجود ندارد؛ نشانی علامت <span dir="ltr"><code>?</code></span> ندارد.</td></tr>
+<tr><td>قطعه یا <span dir="ltr"><code>fragment</code></span></td><td><span dir="ltr"><code>shadowSocks1</code></span>؛ متن پس از <span dir="ltr"><code>#</code></span>.</td></tr>
+</tbody>
+</table>
+
+<p>بنابراین <span dir="ltr"><code>1234!!</code></span> در بخش اطلاعات کاربر با درگاه <span dir="ltr"><code>1234</code></span> فرق دارد؛ جایگاه هرکدام در نشانی نقش آن را مشخص می‌کند.</p>
+
+<p><strong>منابع:</strong> <a href="https://www.rfc-editor.org/rfc/rfc3986.html#section-3">نحو عمومی URI، RFC 3986</a>.</p>
+
 <h2>استفاده از هوش مصنوعی</h2>
 
 <p>از <span dir="ltr"><code>ChatGPT</code></span> برای توضیح و بررسی مباحث تخصصیِ انسداد جریان‌ها در HTTP/3 و QUIC، تفاوت SSE و WebSocket و webhook، تفسیر نشانی Shadowsocks و انتخاب کد وضعیت و نوع پراکسی در سناریوهای مبهم کمک گرفته شده است.</p>
