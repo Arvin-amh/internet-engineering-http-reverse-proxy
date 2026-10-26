@@ -109,6 +109,23 @@ ss://asghar:1234!!@ss.myproxy.com:1234#shadowSocks1
 
 <p><strong>منابع:</strong> <a href="https://shadowsocks.org/doc/sip002.html">قالب رسمی URI در Shadowsocks، SIP002</a>.</p>
 
+<h2>سؤال پنجم: کد وضعیت مناسب برای سناریوهای REST API</h2>
+
+<p>انتخاب‌های زیر بر اساس معنای کدها هستند؛ هرجا صورت سؤال چند برداشت دارد، فرض انتخاب و گزینهٔ جایگزین مشخص شده است. مرجع کدها همان صفحهٔ MDN معرفی‌شده در تمرین است.</p>
+
+<h3>الف) اختلال سرور، ورود ناموفق و انتقال دامنه</h3>
+
+<table>
+<thead><tr><th>سناریو</th><th>کد پیشنهادی</th><th>دلیل و فرض انتخاب</th></tr></thead>
+<tbody>
+<tr><td>۱. مشکل پایگاه داده و انجام نشدن ورود</td><td><span dir="ltr"><code>503 Service Unavailable</code></span></td><td>فرض می‌کنیم اختلال موقت است و سرویس فعلاً قابل ارائه نیست؛ در صورت امکان <span dir="ltr"><code>Retry-After</code></span> زمان تلاش مجدد را مشخص می‌کند. اگر مشکل یک خطای داخلی پیش‌بینی‌نشده باشد، <span dir="ltr"><code>500 Internal Server Error</code></span> هم مناسب است. خطای پایگاه داده را نباید خطای اعتبار کاربر معرفی کرد.</td></tr>
+<tr><td>۲. نام کاربری ناموجود و ورود ناموفق</td><td><span dir="ltr"><code>401 Unauthorized</code></span></td><td>در چارچوب احراز هویت HTTP، اعتبار ارائه‌شده معتبر نیست؛ پاسخ ۴۰۱ باید <span dir="ltr"><code>WWW-Authenticate</code></span> مناسب داشته باشد. پیام عمومی «اطلاعات ورود نامعتبر است» از افشای وجود حساب جلوگیری می‌کند. اگر قرارداد یک نقطهٔ پایانی ورود مبتنی بر فرم/JSON از خطای عمومی اعتبارسنجی استفاده کند، <span dir="ltr"><code>400 Bad Request</code></span> نیز قابل دفاع است؛ ناموجود بودن کاربر به‌تنهایی به معنی ناموجود بودن نشانی ورود و لزوم ۴۰۴ نیست.</td></tr>
+<tr><td>۳. انتقال وب‌سایت به دامنهٔ دیگر</td><td><span dir="ltr"><code>308 Permanent Redirect</code></span></td><td>با فرض انتقال دائمی، نشانی جدید در هدر <span dir="ltr"><code>Location</code></span> داده می‌شود و روش درخواست و بدنه حفظ می‌شوند؛ برای REST API مناسب است. <span dir="ltr"><code>301 Moved Permanently</code></span> نیز برای انتقال دائمی، به‌ویژه درخواست‌های GET، قابل استفاده است. اگر انتقال موقت باشد، <span dir="ltr"><code>307 Temporary Redirect</code></span> انتخاب متناسب‌تری است.</td></tr>
+</tbody>
+</table>
+
+<p><strong>منابع:</strong> <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status">کدهای وضعیت در MDN</a>، <a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15">معنای کدها، RFC 9110</a>.</p>
+
 <h2>استفاده از هوش مصنوعی</h2>
 
 <p>از <span dir="ltr"><code>ChatGPT</code></span> برای توضیح و بررسی مباحث تخصصیِ انسداد جریان‌ها در HTTP/3 و QUIC، تفاوت SSE و WebSocket و webhook، تفسیر نشانی Shadowsocks و انتخاب کد وضعیت و نوع پراکسی در سناریوهای مبهم کمک گرفته شده است.</p>
