@@ -126,6 +126,19 @@ ss://asghar:1234!!@ss.myproxy.com:1234#shadowSocks1
 
 <p><strong>منابع:</strong> <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status">کدهای وضعیت در MDN</a>، <a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15">معنای کدها، RFC 9110</a>.</p>
 
+<h3>ب) محدودیت نرخ، تمدید توکن و ممنوعیت دسترسی</h3>
+
+<table>
+<thead><tr><th>سناریو</th><th>کد پیشنهادی</th><th>دلیل و گزینهٔ جایگزین</th></tr></thead>
+<tbody>
+<tr><td>۴. عبور درخواست‌های همین کاربر از نرخ مجاز</td><td><span dir="ltr"><code>429 Too Many Requests</code></span></td><td>محدودیت نرخ برای این کاربر اعمال شده است؛ در صورت امکان <span dir="ltr"><code>Retry-After</code></span> مدت انتظار را اعلام می‌کند. این وضعیت با از دسترس خارج شدن عمومی سرور فرق دارد.</td></tr>
+<tr><td>۵. تمدید موفق JWT و برگشت توکن فقط در هدر</td><td><span dir="ltr"><code>204 No Content</code></span></td><td>عملیات موفق است و با فرض نبودن بدنه، توکن تازه می‌تواند در هدر پاسخ قرار بگیرد. ۲۰۴ یعنی بدنه ندارد، نه اینکه هدر ندارد. اگر همراه توکن، نمایش JSON یا محتوای دیگری در بدنه برگردد، <span dir="ltr"><code>200 OK</code></span> مناسب است.</td></tr>
+<tr><td>۶. رد درخواست به علت قرار داشتن IP در محدودهٔ ممنوع</td><td><span dir="ltr"><code>403 Forbidden</code></span></td><td>سرور درخواست را فهمیده ولی بر اساس سیاست دسترسی آن را رد می‌کند. صرف منع یک محدودهٔ IP، دلیل کافی برای <span dir="ltr"><code>451 Unavailable For Legal Reasons</code></span> نیست؛ ۴۵۱ زمانی مناسب است که دسترسی واقعاً به دلیل یک الزام حقوقی مسدود شده باشد.</td></tr>
+</tbody>
+</table>
+
+<p><strong>منابع:</strong> <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status">مرجع کدها در MDN</a>، <a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15">۲۰۴ و ۴۰۳ در RFC 9110</a>، <a href="https://www.rfc-editor.org/rfc/rfc6585.html#section-4">۴۲۹ در RFC 6585</a>، <a href="https://www.rfc-editor.org/rfc/rfc7725.html#section-3">۴۵۱ در RFC 7725</a>.</p>
+
 <h2>استفاده از هوش مصنوعی</h2>
 
 <p>از <span dir="ltr"><code>ChatGPT</code></span> برای توضیح و بررسی مباحث تخصصیِ انسداد جریان‌ها در HTTP/3 و QUIC، تفاوت SSE و WebSocket و webhook، تفسیر نشانی Shadowsocks و انتخاب کد وضعیت و نوع پراکسی در سناریوهای مبهم کمک گرفته شده است.</p>
