@@ -139,6 +139,18 @@ ss://asghar:1234!!@ss.myproxy.com:1234#shadowSocks1
 
 <p><strong>منابع:</strong> <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status">مرجع کدها در MDN</a>، <a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15">۲۰۴ و ۴۰۳ در RFC 9110</a>، <a href="https://www.rfc-editor.org/rfc/rfc6585.html#section-4">۴۲۹ در RFC 6585</a>، <a href="https://www.rfc-editor.org/rfc/rfc7725.html#section-3">۴۵۱ در RFC 7725</a>.</p>
 
+<h2>سؤال ششم: تشخیص نوع پراکسی</h2>
+
+<h3>الف) دریافت بسته‌ها از سرور داخلی دانشگاه</h3>
+
+<p>در برداشت مبتنی بر پراکسی، پاسخ مناسب <span dir="ltr"><code>Forward caching proxy</code></span> یا پراکسی روبه‌جلوی کش‌کننده است: کلاینت‌های دانشگاه درخواست بسته را از طریق سرور داخلی می‌فرستند، آن سرور بستهٔ موردنیاز را از مخزن اصلی می‌گیرد و نسخه‌ای برای درخواست‌های بعدی نگه می‌دارد. به این ترتیب دانلود تکراری و مصرف پهنای باند خارجی کمتر می‌شود. <span dir="ltr"><code>apt-cacher-ng</code></span> نمونه‌ای از این کاربرد است. البته اگر سرور دانشگاه یک نسخهٔ همگام‌شدهٔ مستقل از مخزن را ارائه کند و کلاینت مستقیماً همان مخزن را انتخاب کند، نام دقیق آن <span dir="ltr"><code>repository mirror</code></span> است؛ صرف داخلی بودن سرور، وجود پراکسی را ثابت نمی‌کند.</p>
+
+<h3>ب) تقسیم درخواست‌ها بر اساس مبدأ جغرافیایی</h3>
+
+<p>اگر مسیریابی در ورودی سرویس انجام شود، پاسخ <span dir="ltr"><code>Reverse proxy / geographic load balancer</code></span> است: پراکسی معکوس درخواست کاربران را می‌گیرد و بر اساس موقعیت برآوردشده از IP، آن را به سرور یا ناحیهٔ مناسب می‌فرستد. در اینجا واسط، نمایندهٔ سمت سرویس است، نه نمایندهٔ کلاینت برای رفتن به هر مقصدی. اگر انتخاب ناحیه فقط هنگام پاسخ DNS انجام شود، سازوکار مشخصاً <span dir="ltr"><code>GeoDNS</code></span> است و لازم نیست خودِ تصمیم‌گیرنده یک پراکسی HTTP باشد.</p>
+
+<p><strong>منابع:</strong> <a href="https://packages.debian.org/stable/apt-cacher-ng">پراکسی کش‌کنندهٔ بسته‌ها در Debian</a>، <a href="https://nginx.org/en/docs/http/ngx_http_geo_module.html">تصمیم‌گیری بر اساس IP در NGINX</a>.</p>
+
 <h2>استفاده از هوش مصنوعی</h2>
 
 <p>از <span dir="ltr"><code>ChatGPT</code></span> برای توضیح و بررسی مباحث تخصصیِ انسداد جریان‌ها در HTTP/3 و QUIC، تفاوت SSE و WebSocket و webhook، تفسیر نشانی Shadowsocks و انتخاب کد وضعیت و نوع پراکسی در سناریوهای مبهم کمک گرفته شده است.</p>
