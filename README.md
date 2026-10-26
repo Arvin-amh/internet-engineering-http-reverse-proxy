@@ -103,6 +103,12 @@ ss://asghar:1234!!@ss.myproxy.com:1234#shadowSocks1
 
 <p><strong>منابع:</strong> <a href="https://www.rfc-editor.org/rfc/rfc3986.html#section-3">نحو عمومی URI، RFC 3986</a>.</p>
 
+<h3>ب) تفاوت تجزیهٔ عمومی با معنای مخصوص Shadowsocks</h3>
+
+<p>جدول بالا اجزای نحوی نشانی را در الگوی عمومی مشخص می‌کند. اما معنی <span dir="ltr"><code>userinfo</code></span> به طرح نشانی هم بستگی دارد: در قالب <span dir="ltr"><code>SIP002</code></span> برای Shadowsocks، این بخش معمولاً <span dir="ltr"><code>method:password</code></span> است و ممکن است کدگذاری هم شده باشد. بنابراین در تفسیر مخصوص این طرح، <span dir="ltr"><code>asghar</code></span> در جایگاه نام روش رمزنگاری قرار می‌گیرد، نه الزاماً نام یک حساب کاربری. از خود مثال نمی‌توان نتیجه گرفت این نام، روش رمزنگاری معتبری است یا نشانی واقعاً قابل اتصال است. <span dir="ltr"><code>shadowSocks1</code></span> هم برچسب نمایشی پروفایل است، نه جزئی از میزبان، درگاه یا گذرواژه.</p>
+
+<p><strong>منابع:</strong> <a href="https://shadowsocks.org/doc/sip002.html">قالب رسمی URI در Shadowsocks، SIP002</a>.</p>
+
 <h2>استفاده از هوش مصنوعی</h2>
 
 <p>از <span dir="ltr"><code>ChatGPT</code></span> برای توضیح و بررسی مباحث تخصصیِ انسداد جریان‌ها در HTTP/3 و QUIC، تفاوت SSE و WebSocket و webhook، تفسیر نشانی Shadowsocks و انتخاب کد وضعیت و نوع پراکسی در سناریوهای مبهم کمک گرفته شده است.</p>
