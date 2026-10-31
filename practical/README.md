@@ -28,6 +28,75 @@
 
 <p><strong>منابع:</strong> <a href="https://nginx.org/en/docs/http/configuring_https_servers.html">پیکربندی HTTPS در NGINX</a>، <a href="https://www.rfc-editor.org/rfc/rfc8446.html">TLS 1.3، RFC 8446</a>، <a href="https://www.rfc-editor.org/rfc/rfc7519.html">ساختار JWT، RFC 7519</a>.</p>
 
+<h2>۳. پیاده‌سازی پراکسی احراز هویت برای go-httpbin</h2>
+
+<p>پراکسی با Go نوشته شده و از <span dir="ltr"><code>net/http/httputil.ReverseProxy</code></span> و کتابخانهٔ <span dir="ltr"><code>golang-jwt/jwt/v5</code></span> استفاده می‌کند. مقصد از تنظیم سرور خوانده می‌شود و کاربر نمی‌تواند مقصد درخواست را عوض کند. سرویس آزمایشی همان پروژهٔ خواسته‌شده، <span dir="ltr"><code>ghcr.io/mccutchen/go-httpbin:2.26.0</code></span> است.</p>
+
+<h3>مسیر درخواست</h3>
+
+</div>
+
+<div dir="ltr" align="left">
+
+```text
+client -> 127.0.0.1:80 -> proxy:8080 -> legacy:8081
+                            |
+                       verify JWT
+                     invalid -> 401
+```
+
+</div>
+
+<div dir="rtl" align="right" lang="fa">
+
+<p>تمام مسیرها به هدر <span dir="ltr"><code>Authorization: Bearer &lt;token&gt;</code></span> نیاز دارند. الگوریتم فقط HS256 است؛ امضا، وجود و اعتبار <span dir="ltr"><code>exp</code></span>، مقدار <span dir="ltr"><code>iss=web-programming</code></span>، مقدار <span dir="ltr"><code>aud=go-httpbin</code></span> و غیرخالی بودن <span dir="ltr"><code>sub</code></span> بررسی می‌شوند. اگر <span dir="ltr"><code>nbf</code></span> یا <span dir="ltr"><code>iat</code></span> وجود داشته باشند، معتبر بودن زمانشان هم بررسی می‌شود. توکن منقضی، بدون امضا، با الگوریتم دیگر یا کلید نادرست رد می‌شود.</p>
+
+<p>درخواست نامعتبر با ۴۰۱ و هدر <span dir="ltr"><code>WWW-Authenticate</code></span> پاسخ می‌گیرد و به سرویس قدیمی نمی‌رسد. درخواست معتبر با همان روش، مسیر، پارامترها و بدنه ارسال می‌شود. هدر Authorization پیش از ارسال حذف می‌شود تا httpbin توکن را بازتاب ندهد. هدر <span dir="ltr"><code>X-Authenticated-User</code></span> از subject معتبر ساخته می‌شود و مقدار فرستاده‌شده توسط کلاینت جایگزین می‌شود. هدرهای forwarding نیز بازسازی می‌شوند. در صورت قطع بودن سرویس قدیمی، پراکسی ۵۰۲ برمی‌گرداند.</p>
+
+<h3>راه‌اندازی</h3>
+
+<p>Docker Desktop یا Docker Engine همراه Compose لازم است. فرمان‌های زیر را از پوشهٔ همین بخش اجرا کنید. ساخت برنامه در Docker انجام می‌شود و برای اجرای این مسیر به نصب Go روی میزبان نیازی نیست.</p>
+
+</div>
+
+<div dir="ltr" align="left">
+
+```sh
+cd "02-http exercise/practical"
+sh scripts/init-key.sh
+docker compose up -d --build
+TOKEN="$(docker compose exec -T proxy /app/token -key-file /run/secrets/jwt_key -subject student)"
+curl -i http://127.0.0.1/get
+curl -i -H "Authorization: Bearer $TOKEN" 'http://127.0.0.1/get?a=1&a=2'
+curl -i -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
+  --data '{"message":"hello"}' http://127.0.0.1/anything
+```
+
+</div>
+
+<div dir="rtl" align="right" lang="fa">
+
+<p>درخواست اول باید ۴۰۱ و دو درخواست بعدی باید ۲۰۰ بدهند. ابزار token به‌صورت محلی و با دسترسی به کلید، توکن کوتاه‌عمر ۱۵ دقیقه‌ای می‌سازد؛ یک endpoint ورود عمومی یا سامانهٔ مدیریت کاربر نیست. گزینهٔ <span dir="ltr"><code>-ttl</code></span> عمر توکن را تا حداکثر یک ساعت تغییر می‌دهد. کلید تصادفی در <span dir="ltr"><code>.secrets/jwt.key</code></span> قرار می‌گیرد؛ این پوشه از Git و Docker build context کنار گذاشته شده و فایل به‌صورت secret فقط در کانتینر پراکسی در دسترس است. دسترسی خود پوشه روی میزبان محدود است. اجرای دوبارهٔ init-key کلید موجود را عوض نمی‌کند.</p>
+
+<p>اگر پورت ۸۰ مشغول بود، با فرمان زیر از ۸۰۸۰ استفاده کنید؛ در این حالت نشانی curl نیز باید پورت ۸۰۸۰ داشته باشد. متغیر <span dir="ltr"><code>PROXY_BIND_IP</code></span> برای انتخاب IP رابط ورودی است و پیش‌فرض آن فقط localhost است.</p>
+
+</div>
+
+<div dir="ltr" align="left">
+
+```sh
+PROXY_PORT=8080 docker compose up -d --build
+docker compose down
+```
+
+</div>
+
+<div dir="rtl" align="right" lang="fa">
+
+<p>فایل‌های <a href="main.go">main.go</a> و <a href="proxy.go">proxy.go</a> راه‌اندازی و انتقال درخواست را انجام می‌دهند؛ <a href="internal/token/token.go">internal/token/token.go</a> مسئول صدور و اعتبارسنجی JWT است؛ <a href="compose.yaml">compose.yaml</a> شبکه و پورت‌ها را تعریف می‌کند.</p>
+
+<p><strong>منابع:</strong> <a href="https://github.com/mccutchen/go-httpbin">پروژهٔ go-httpbin</a>، <a href="https://pkg.go.dev/net/http/httputil#ReverseProxy">ReverseProxy در Go</a>، <a href="https://golang-jwt.github.io/jwt/usage/parse/">گزینه‌های اعتبارسنجی JWT</a>.</p>
+
 <h2>استفاده از ابزار هوش مصنوعی</h2>
 
 <p>از ChatGPT در طراحی جداسازی شبکهٔ Compose، نوشتن و بررسی اعتبارسنجی امضا و claimهای JWT، انتقال درخواست با ReverseProxy، ابزار صدور توکن و آزمون‌های توکن منقضی، امضای نادرست و هدر هویت جعلی کمک گرفته شده است.</p>
