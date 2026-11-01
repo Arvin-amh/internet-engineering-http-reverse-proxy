@@ -97,6 +97,42 @@ docker compose down
 
 <p><strong>منابع:</strong> <a href="https://github.com/mccutchen/go-httpbin">پروژهٔ go-httpbin</a>، <a href="https://pkg.go.dev/net/http/httputil#ReverseProxy">ReverseProxy در Go</a>، <a href="https://golang-jwt.github.io/jwt/usage/parse/">گزینه‌های اعتبارسنجی JWT</a>.</p>
 
+<h3>آزمون‌ها</h3>
+
+<p>آزمون‌های Go بررسی می‌کنند که توکن نامعتبر پیش از رسیدن به سرویس رد شود؛ حالت‌های انقضا، نبودن exp، صادرکننده و مخاطب نادرست یا غایب، نبودن subject، زمان آینده، امضای نادرست و الگوریتم نامجاز پوشش داده شده‌اند. آزمون انتقال درخواست نیز حفظ روش، بدنه، پارامتر تکراری، وضعیت و هدر پاسخ را بررسی می‌کند. برای اجرای آن‌ها Go 1.23 یا جدیدتر کافی است.</p>
+
+</div>
+
+<div dir="ltr" align="left">
+
+```sh
+go test -race ./...
+go vet ./...
+python3 scripts/smoke.py
+```
+
+</div>
+
+<div dir="rtl" align="right" lang="fa">
+
+<p>دو فرمان اول مستقل از Docker هستند. اسکریپت smoke به دو سرویس روشن و کلید ساخته‌شده نیاز دارد و فقط با کتابخانهٔ استاندارد Python 3 اجرا می‌شود. اگر پورت را عوض کرده‌اید، نشانی را هم مشخص کنید:</p>
+
+</div>
+
+<div dir="ltr" align="left">
+
+```sh
+PROXY_URL=http://127.0.0.1:8080 python3 scripts/smoke.py
+docker compose ps
+docker compose port legacy 8081
+```
+
+</div>
+
+<div dir="rtl" align="right" lang="fa">
+
+<p>نباید برای پورت legacy نگاشت میزبان دیده شود. آزمایش یکپارچه، پاسخ ۴۰۱ برای نبودن یا نامعتبر بودن توکن، پاسخ ۲۰۰ برای GET و POST معتبر و حفظ وضعیت ۴۱۸ سرویس قدیمی را بررسی می‌کند. همچنین نبودن توکن در هدرهای بازتابی httpbin و جایگزینی هدر هویت جعلی بررسی می‌شود.</p>
+
 <h2>استفاده از ابزار هوش مصنوعی</h2>
 
 <p>از ChatGPT در طراحی جداسازی شبکهٔ Compose، نوشتن و بررسی اعتبارسنجی امضا و claimهای JWT، انتقال درخواست با ReverseProxy، ابزار صدور توکن و آزمون‌های توکن منقضی، امضای نادرست و هدر هویت جعلی کمک گرفته شده است.</p>
